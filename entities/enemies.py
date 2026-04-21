@@ -64,16 +64,13 @@ class Boss(pygame.sprite.Sprite):
         self.son_yetenek     = pygame.time.get_ticks() - self.yetenek_bekleme + 3000
         self.aktif_yetenek   = None
 
-        img = am.boss_img_yukle(self.boyut)
-        if img:
-            self.image = img
-        else:
-            self.image = pygame.Surface((self.boyut, self.boyut), pygame.SRCALPHA)
-            m   = self.boyut / 2
-            pts = [(m,0),(self.boyut,m*.5),(self.boyut,m*1.5),(m,self.boyut),(0,m*1.5),(0,m*.5)]
-            pygame.draw.polygon(self.image, settings.MOR,   pts)
-            pygame.draw.polygon(self.image, settings.SIYAH, pts, 5)
+        # Yeni animasyon sistemi
+        self.animasyonlar = am.boss_animasyonlari_yukle(self.boyut)
+        self.yon = "asagi"
+        self.animasyon_indeksi = 0
+        self.animasyon_sayaci = 0
 
+        self.image = self.animasyonlar[self.yon][self.animasyon_indeksi]
         self.rect = self.image.get_rect()
         self.rect.midbottom = (cam_x + settings.EKRAN_GENISLIK // 2, cam_y - 100)
         self.mask = pygame.mask.from_surface(self.image)
@@ -82,6 +79,12 @@ class Boss(pygame.sprite.Sprite):
         su_an = pygame.time.get_ticks()
 
         if self.durum == "yetenek_kullaniyor":
+            # Yetenek kullanırken (lazer atarken) animasyonu sonlandır ve ilk kareyi kullan
+            self.animasyon_indeksi = 0
+            merkez = self.rect.center
+            self.image = self.animasyonlar[self.yon][self.animasyon_indeksi]
+            self.rect = self.image.get_rect(center=merkez)
+            self.mask = pygame.mask.from_surface(self.image)
             if self.aktif_yetenek not in boss_yetenekleri:
                 self.durum    = "hareket"
                 self.son_yetenek = su_an
@@ -91,6 +94,24 @@ class Boss(pygame.sprite.Sprite):
                          oyuncu_pos[0] - self.rect.centerx)
         self.rect.x += math.cos(aci) * self.hiz
         self.rect.y += math.sin(aci) * self.hiz
+
+        # Yön belirleme
+        if abs(math.cos(aci)) > abs(math.sin(aci)):
+            self.yon = "sag" if math.cos(aci) > 0 else "sol"
+        else:
+            self.yon = "asagi" if math.sin(aci) > 0 else "yukari"
+
+        # Animasyon güncelleme
+        self.animasyon_sayaci += 1
+        if self.animasyon_sayaci >= settings.ANIMASYON_HIZI:
+            self.animasyon_sayaci = 0
+            self.animasyon_indeksi = (self.animasyon_indeksi + 1) % 2
+
+        # Görsel değişirken rect merkezini sabit tut (yatay kayma önlemi)
+        merkez = self.rect.center
+        self.image = self.animasyonlar[self.yon][self.animasyon_indeksi]
+        self.rect = self.image.get_rect(center=merkez)
+        self.mask = pygame.mask.from_surface(self.image)
 
         if su_an - self.son_yetenek > self.yetenek_bekleme:
             self.durum = "yetenek_kullaniyor"

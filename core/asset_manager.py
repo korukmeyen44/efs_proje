@@ -107,6 +107,36 @@ def boss_img_yukle(boyut: int):
         return None
 
 
+def boss_animasyonlari_yukle(boyut: int):
+    """Boss için 8 kareli (4 yön x 2 kare) animasyon sözlüğünü yükler."""
+    yonler = {
+        "asagi":  "asagi",
+        "yukari": "yukari",
+        "sol":    "sola",
+        "sag":    "saga"
+    }
+
+    animasyonlar = {}
+    for anahtar, dosya_eki in yonler.items():
+        frames = []
+        for i in ["", "2"]:
+            dosya_adi = f"boss_{dosya_eki}_kosu{i}.png"
+            try:
+                img = pygame.image.load(img_path("boss", dosya_adi)).convert_alpha()
+                frames.append(pygame.transform.scale(img, (boyut, boyut)))
+            except Exception:
+                # Yedek: Mor bir kare
+                surf = pygame.Surface((boyut, boyut))
+                surf.fill(settings.MOR)
+                # Üzerine yönü yazalım (debug için)
+                yazi = font_debug.render(f"{anahtar}{i}", True, settings.BEYAZ)
+                surf.blit(yazi, (10, 10))
+                frames.append(surf)
+        animasyonlar[anahtar] = frames
+    return animasyonlar
+
+
+
 def market_img_yukle(gorsel_adi: str):
     """Market slot görseli (100x100); bulamazsa None döner."""
     try:

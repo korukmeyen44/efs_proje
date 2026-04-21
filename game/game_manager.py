@@ -76,9 +76,15 @@ def oyun_mantigini_isle(state):
     for satici in state.saticilar:
         satici.update(oyuncu.rect.center)
 
-    # Kamera sınırları
-    state.kamera_x = oyuncu.rect.centerx - settings.EKRAN_GENISLIK  // 2
-    state.kamera_y = oyuncu.rect.centery - settings.EKRAN_YUKSEKLIK // 2
+    # Hedef kamera konumu (oyuncuyu ortalar)
+    hedef_x = oyuncu.rect.centerx - settings.EKRAN_GENISLIK  // 2
+    hedef_y = oyuncu.rect.centery - settings.EKRAN_YUKSEKLIK // 2
+
+    # Yumuşak geçiş (Lerp)
+    state.kamera_x += (hedef_x - state.kamera_x) * settings.KAMERA_YUMUSAKLIK
+    state.kamera_y += (hedef_y - state.kamera_y) * settings.KAMERA_YUMUSAKLIK
+
+    # Kamera sınırları (Clamp)
     state.kamera_x = max(0.0, min(state.kamera_x, settings.HARITA_GENISLIK  - settings.EKRAN_GENISLIK))
     state.kamera_y = max(0.0, min(state.kamera_y, settings.HARITA_YUKSEKLIK - settings.EKRAN_YUKSEKLIK))
 
