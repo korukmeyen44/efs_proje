@@ -145,7 +145,7 @@ def oyun_mantigini_isle(state):
                     state.oyun_kazanildi = True
 
     # ── Boss çağırma ──────────────────────────────────────────────────
-    if state.skor >= 100 and not state.boss_geldi_mi:
+    if state.skor >= settings.BOSS_SKOR_ESIGI and not state.boss_geldi_mi:
         state.boss_geldi_mi = True
         for yrt in list(state.yaratiklar):
             yrt.kill()
