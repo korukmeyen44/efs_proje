@@ -9,22 +9,22 @@ class Oyuncu(pygame.sprite.Sprite):
         super().__init__()
 
         # Temel özellikler
-        self.maks_can   = 50
-        self.can        = 50
-        self.maks_kalkan= 50
-        self.kalkan     = 50
-        self.hasar      = 25
-        self.kritik_sansi = 15
-        self.saldiri_hizi = 2.5
-        self.hareket_hizi = 8
+        self.maks_can   = settings.OYUNCU_MAKS_CAN
+        self.can        = settings.OYUNCU_MAKS_CAN
+        self.maks_kalkan= settings.OYUNCU_MAKS_KALKAN
+        self.kalkan     = settings.OYUNCU_MAKS_KALKAN
+        self.hasar      = settings.OYUNCU_BASLANGIC_HASAR
+        self.kritik_sansi = settings.OYUNCU_BASLANGIC_KRITIK
+        self.saldiri_hizi = settings.OYUNCU_BASLANGIC_SALDIRI_HIZI
+        self.hareket_hizi = settings.OYUNCU_BASLANGIC_HIZ
         self.exp          = 0
 
-        # Bomba becerisii
-        self.bomba_bekleme_suresi = 10000
-        self.son_bomba_zamani     = -10000
-        self.bomba_menzili        = 400
-        self.bomba_yaricapi       = 180
-        self.bomba_hasari         = 100
+        # Bomba becerisi
+        self.bomba_bekleme_suresi = settings.BOMBA_BEKLEME_SURESI
+        self.son_bomba_zamani     = -settings.BOMBA_BEKLEME_SURESI
+        self.bomba_menzili        = settings.BOMBA_MENZILI
+        self.bomba_yaricapi       = settings.BOMBA_YARICAPI
+        self.bomba_hasari         = settings.BOMBA_HASARI
 
         # Zamanlayıcılar
         self.son_ates_zamani            = 0
@@ -38,7 +38,7 @@ class Oyuncu(pygame.sprite.Sprite):
         self.animasyon_indeksi = 0
         self.animasyon_sayaci  = 0
 
-        self.image = am.karakter_gorselleri["dur"][self.yon]
+        self.image = am.karakter_gorselleri["dur"][self.yon] if am.karakter_gorselleri else pygame.Surface((settings.OYUNCU_BOYUT, settings.OYUNCU_BOYUT))
         self.rect  = self.image.get_rect()
         self.rect.center = (settings.HARITA_GENISLIK // 2, settings.HARITA_YUKSEKLIK // 2)
         self.mask  = pygame.mask.from_surface(self.image)
@@ -81,15 +81,16 @@ class Oyuncu(pygame.sprite.Sprite):
             self.image = pygame.Surface((settings.OYUNCU_BOYUT, settings.OYUNCU_BOYUT), pygame.SRCALPHA)
             self.mask  = pygame.mask.from_surface(self.image)
         else:
-            if self.hareket_halinde:
-                self.animasyon_sayaci += 1
-                if self.animasyon_sayaci >= settings.ANIMASYON_HIZI:
-                    self.animasyon_sayaci  = 0
-                    self.animasyon_indeksi = (self.animasyon_indeksi + 1) % 2
-                self.image = am.karakter_gorselleri["kos"][self.yon][self.animasyon_indeksi]
-            else:
-                self.animasyon_indeksi = 0
-                self.image = am.karakter_gorselleri["dur"][self.yon]
+            if am.karakter_gorselleri:
+                if self.hareket_halinde:
+                    self.animasyon_sayaci += 1
+                    if self.animasyon_sayaci >= settings.ANIMASYON_HIZI:
+                        self.animasyon_sayaci  = 0
+                        self.animasyon_indeksi = (self.animasyon_indeksi + 1) % 2
+                    self.image = am.karakter_gorselleri["kos"][self.yon][self.animasyon_indeksi]
+                else:
+                    self.animasyon_indeksi = 0
+                    self.image = am.karakter_gorselleri["dur"][self.yon]
             self.mask = pygame.mask.from_surface(self.image)
 
     def hasar_al(self, miktar: int, ses_acik: bool) -> bool:

@@ -9,22 +9,24 @@ saat  = None
 def init():
     """Ekranı ve saati oluşturur. main.py'de settings'ten hemen sonra çağrılmalı."""
     global ekran, saat
+    
+    # Gerçek masaüstü çözünürlüğünü al
+    info = pygame.display.Info()
+    w, h = info.current_w, info.current_h
+    
     try:
-        ekran = pygame.display.set_mode(
-            (settings.EKRAN_GENISLIK, settings.EKRAN_YUKSEKLIK),
-            pygame.FULLSCREEN
-        )
+        ekran = pygame.display.set_mode((w, h), pygame.FULLSCREEN)
     except pygame.error:
-        ekran = pygame.display.set_mode(
-            (settings.EKRAN_GENISLIK, settings.EKRAN_YUKSEKLIK)
-        )
+        # Fullscreen başarısız olursa settings'teki varsayılanı kullan
+        w, h = settings.EKRAN_GENISLIK, settings.EKRAN_YUKSEKLIK
+        ekran = pygame.display.set_mode((w, h))
+        
     pygame.display.set_caption("Escape From Sivas")
     saat = pygame.time.Clock()
 
-    # Gerçek ekran boyutu ile settings'i güncelle (tam ekran çözünürlüğü değişmiş olabilir)
-    gercek_g, gercek_y = ekran.get_size()
-    settings.EKRAN_GENISLIK = gercek_g
-    settings.EKRAN_YUKSEKLIK = gercek_y
-    settings.HARITA_GENISLIK = gercek_g * 2
-    settings.HARITA_YUKSEKLIK = gercek_y * 2
+    # Gerçekleşen boyutları settings'e aktar
+    settings.EKRAN_GENISLIK, settings.EKRAN_YUKSEKLIK = ekran.get_size()
+    settings.HARITA_GENISLIK = settings.EKRAN_GENISLIK * 2
+    settings.HARITA_YUKSEKLIK = settings.EKRAN_YUKSEKLIK * 2
+
 

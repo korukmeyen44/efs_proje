@@ -4,10 +4,9 @@ import pygame
 pygame.init()
 pygame.mixer.init()
 
-# Ekran boyutları (gerçek çözünürlüğe göre)
-_info = pygame.display.Info()
-EKRAN_GENISLIK  = _info.current_w
-EKRAN_YUKSEKLIK = _info.current_h
+# Ekran boyutları (display.init() tarafından güncellenir)
+EKRAN_GENISLIK  = 1280
+EKRAN_YUKSEKLIK = 720
 HARITA_GENISLIK  = EKRAN_GENISLIK  * 2
 HARITA_YUKSEKLIK = EKRAN_YUKSEKLIK * 2
 
@@ -30,10 +29,42 @@ MOR          = (142,  68, 173)
 
 # ── Oyun Mekaniği ─────────────────────────────────────────────────────
 OYUNCU_BOYUT           = 100
+OYUNCU_MAKS_CAN        = 50
+OYUNCU_MAKS_KALKAN     = 50
+OYUNCU_BASLANGIC_HASAR = 25
+OYUNCU_BASLANGIC_KRITIK = 15
+OYUNCU_BASLANGIC_SALDIRI_HIZI = 2.5
+OYUNCU_BASLANGIC_HIZ   = 8
+
+# Bomba Ayarları
+BOMBA_BEKLEME_SURESI = 10000
+BOMBA_MENZILI        = 400
+BOMBA_YARICAPI       = 180
+BOMBA_HASARI         = 100
+
+# Boss Ayarları
+BOSS_YETENEK_BEKLEME = 8000
+BOSS_MAKS_CAN        = 5000
+BOSS_HIZ             = 3.0
+BOSS_HASAR           = 40
+BOSS_BOYUT           = 250
+BOSS_SKOR_ESIGI      = 1
+
+# Yaratık Ayarları
 YARATIK_BOYUT          = 80
-MERMI_HIZI             = 20
+YARATIK_MAKS_CAN       = 50
 BASLANGIC_YARATIK_HIZI = 1
 BASLANGIC_SPAWN_SURESI = 120
+
+# Spawn / Zamanlama Ayarları
+SANDIK_SPAWN_SURESI  = 600
+KAYISI_SPAWN_SURESI  = 900
+HIZLANMA_SURESI      = 600
+
+# Diğer Ayarlar
+MERMI_HIZI             = 20
 ANIMASYON_HIZI         = 20
-BOSS_SKOR_ESIGI        = 1
 KAMERA_YUMUSAKLIK      = 0.1
+BUTON_BEKLEME_SURESI   = 150
+SATICI_ALGILAMA_MESAFESI = 300
+

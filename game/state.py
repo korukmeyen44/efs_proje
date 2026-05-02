@@ -11,6 +11,7 @@ class GameState:
     def __init__(self):
         # Zaman
         self.su_an: int = 0
+        self.son_tiklama_zamani: int = 0
 
         # Akış kontrolü
         self.oyun_durumu:   str  = "MENU"

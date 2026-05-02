@@ -53,14 +53,14 @@ class Boss(pygame.sprite.Sprite):
 
     def __init__(self, cam_x, cam_y):
         super().__init__()
-        self.maks_can = 5000
-        self.can      = 5000
-        self.hiz      = 3.0
-        self.hasar    = 40
-        self.boyut    = 250
+        self.maks_can = settings.BOSS_MAKS_CAN
+        self.can      = settings.BOSS_MAKS_CAN
+        self.hiz      = settings.BOSS_HIZ
+        self.hasar    = settings.BOSS_HASAR
+        self.boyut    = settings.BOSS_BOYUT
 
         self.durum           = "hareket"
-        self.yetenek_bekleme = 8000
+        self.yetenek_bekleme = settings.BOSS_YETENEK_BEKLEME
         self.son_yetenek     = pygame.time.get_ticks() - self.yetenek_bekleme + 3000
         self.aktif_yetenek   = None
 
@@ -70,7 +70,7 @@ class Boss(pygame.sprite.Sprite):
         self.animasyon_indeksi = 0
         self.animasyon_sayaci = 0
 
-        self.image = self.animasyonlar[self.yon][self.animasyon_indeksi]
+        self.image = self.animasyonlar[self.yon][self.animasyon_indeksi] if self.animasyonlar else pygame.Surface((self.boyut, self.boyut))
         self.rect = self.image.get_rect()
         self.rect.midbottom = (cam_x + settings.EKRAN_GENISLIK // 2, cam_y - 100)
         self.mask = pygame.mask.from_surface(self.image)
@@ -82,7 +82,8 @@ class Boss(pygame.sprite.Sprite):
             # Yetenek kullanırken (lazer atarken) animasyonu sonlandır ve ilk kareyi kullan
             self.animasyon_indeksi = 0
             merkez = self.rect.center
-            self.image = self.animasyonlar[self.yon][self.animasyon_indeksi]
+            if self.animasyonlar:
+                self.image = self.animasyonlar[self.yon][self.animasyon_indeksi]
             self.rect = self.image.get_rect(center=merkez)
             self.mask = pygame.mask.from_surface(self.image)
             if self.aktif_yetenek not in boss_yetenekleri:
@@ -109,7 +110,8 @@ class Boss(pygame.sprite.Sprite):
 
         # Görsel değişirken rect merkezini sabit tut (yatay kayma önlemi)
         merkez = self.rect.center
-        self.image = self.animasyonlar[self.yon][self.animasyon_indeksi]
+        if self.animasyonlar:
+            self.image = self.animasyonlar[self.yon][self.animasyon_indeksi]
         self.rect = self.image.get_rect(center=merkez)
         self.mask = pygame.mask.from_surface(self.image)
 
@@ -126,14 +128,14 @@ class Yaratik(pygame.sprite.Sprite):
 
     def __init__(self, cam_x, cam_y):
         super().__init__()
-        self.maks_can = 50
-        self.can      = 50
+        self.maks_can = settings.YARATIK_MAKS_CAN
+        self.can      = settings.YARATIK_MAKS_CAN
 
         self.yon              = "on"
         self.animasyon_indeksi = 0
         self.animasyon_sayaci  = 0
 
-        self.image = am.kangal_gorselleri[self.yon][0]
+        self.image = am.kangal_gorselleri[self.yon][0] if am.kangal_gorselleri else pygame.Surface((settings.YARATIK_BOYUT, settings.YARATIK_BOYUT))
         self.rect  = self.image.get_rect()
 
         kenar = random.choice(["ust", "alt", "sol", "sag"])
@@ -164,5 +166,6 @@ class Yaratik(pygame.sprite.Sprite):
             self.animasyon_sayaci  = 0
             self.animasyon_indeksi = (self.animasyon_indeksi + 1) % 2
 
-        self.image = am.kangal_gorselleri[self.yon][self.animasyon_indeksi]
+        if am.kangal_gorselleri:
+            self.image = am.kangal_gorselleri[self.yon][self.animasyon_indeksi]
         self.mask  = pygame.mask.from_surface(self.image)

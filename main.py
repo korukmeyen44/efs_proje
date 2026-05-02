@@ -17,6 +17,7 @@ display.init()
 
 # 3 ─ Assetleri yükle (ekran hazır olduktan sonra)
 import core.asset_manager as am             # noqa: E402
+am.init()
 am.muzik_baslat()
 
 # 4 ─ Oyun modülleri
