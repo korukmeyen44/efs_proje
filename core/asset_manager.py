@@ -151,9 +151,8 @@ img_anamenu  = None
 anamenu_rect = None
 try:
     img_anamenu  = pygame.image.load(img_path("backgrounds", "anamenu2.png")).convert()
-    anamenu_rect = img_anamenu.get_rect(
-        center=(settings.EKRAN_GENISLIK / 2, settings.EKRAN_YUKSEKLIK / 2)
-    )
+    img_anamenu  = pygame.transform.scale(img_anamenu, (settings.EKRAN_GENISLIK, settings.EKRAN_YUKSEKLIK))
+    anamenu_rect = img_anamenu.get_rect(topleft=(0, 0))
 except Exception:
     img_anamenu = None
 
@@ -236,7 +235,7 @@ icon_hasar   = icon_yukle("icon_hasar.jpg",   "ui", settings.KOYU_KIRMIZI, (60, 
 icon_saldiri = icon_yukle("icon_saldiri.png", "ui", settings.SARI,         (60, 60))
 icon_kritik  = icon_yukle("icon_kritik.jpg",  "ui", settings.MAVI,         (60, 60))
 icon_hiz     = icon_yukle("icon_hiz.png",     "ui", settings.YESIL,        (60, 60))
-icon_bomba   = icon_yukle("icon_bomba.png",   "ui", settings.GRI,          (65, 65))
+icon_bomba   = icon_yukle("icon_elbombasi.png",   "ui", settings.GRI,          (65, 65))
 
 # ── Karakter animasyon kareleri ───────────────────────────────────────
 B = settings.OYUNCU_BOYUT

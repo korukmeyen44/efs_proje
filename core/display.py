@@ -20,3 +20,11 @@ def init():
         )
     pygame.display.set_caption("Escape From Sivas")
     saat = pygame.time.Clock()
+
+    # Gerçek ekran boyutu ile settings'i güncelle (tam ekran çözünürlüğü değişmiş olabilir)
+    gercek_g, gercek_y = ekran.get_size()
+    settings.EKRAN_GENISLIK = gercek_g
+    settings.EKRAN_YUKSEKLIK = gercek_y
+    settings.HARITA_GENISLIK = gercek_g * 2
+    settings.HARITA_YUKSEKLIK = gercek_y * 2
+
