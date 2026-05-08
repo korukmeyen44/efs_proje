@@ -179,14 +179,14 @@ def init():
 
     # 2. Arka Planlar (Ölçeklendirme settings'deki güncel değere göre yapılır)
     try:
-        img_anamenu = pygame.image.load(img_path("backgrounds", "anamenu2.png")).convert()
+        img_anamenu = pygame.image.load(img_path("backgrounds", "anamenu.png")).convert()
         img_anamenu = pygame.transform.scale(img_anamenu, (settings.EKRAN_GENISLIK, settings.EKRAN_YUKSEKLIK))
         anamenu_rect = img_anamenu.get_rect(topleft=(0, 0))
     except Exception:
         img_anamenu = None
 
     try:
-        img_zemin = pygame.image.load(img_path("backgrounds", "zemin.jpg")).convert()
+        img_zemin = pygame.image.load(img_path("backgrounds", "zemin-iyi-geminisiz1.png")).convert()
         img_zemin = pygame.transform.scale(img_zemin, (settings.HARITA_GENISLIK, settings.HARITA_YUKSEKLIK))
     except Exception:
         img_zemin = pygame.Surface((settings.HARITA_GENISLIK, settings.HARITA_YUKSEKLIK))
