@@ -196,7 +196,7 @@ def init():
     ses_olum         = _ses_yukle("olum_sesi.mp3",              0.5)
     ses_ates         = _ses_yukle("ates_sesi.mp3",              0.4)
     ses_sandik       = _ses_yukle("sandik_sesi.mp3",            0.6)
-    ses_patlama      = _ses_yukle("patlama_sesi.mp3",           0.7)
+    ses_patlama      = _ses_yukle("ses_bomba.mp3",           0.7)
     ses_boss_yetenek = _ses_yukle("boss_yetenek.mp3",           0.6)
     ses_hasar_al     = _ses_yukle("ses_karakter_hasaralma.mp3", 0.8)
     ses_kayisi       = _ses_yukle("ses_kayisi.mp3",             0.8)

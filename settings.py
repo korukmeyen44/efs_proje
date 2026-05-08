@@ -48,7 +48,7 @@ BOSS_MAKS_CAN        = 5000
 BOSS_HIZ             = 3.0
 BOSS_HASAR           = 40
 BOSS_BOYUT           = 250
-BOSS_SKOR_ESIGI      = 1
+BOSS_SKOR_ESIGI      = 20
 
 # Yaratık Ayarları
 YARATIK_BOYUT          = 80
