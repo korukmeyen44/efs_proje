@@ -5,8 +5,8 @@ pygame.init()
 pygame.mixer.init()
 
 # Ekran boyutları (display.init() tarafından güncellenir)
-EKRAN_GENISLIK  = 1280
-EKRAN_YUKSEKLIK = 720
+EKRAN_GENISLIK  = 1920
+EKRAN_YUKSEKLIK = 1080
 HARITA_GENISLIK  = EKRAN_GENISLIK  * 2
 HARITA_YUKSEKLIK = EKRAN_YUKSEKLIK * 2
 
