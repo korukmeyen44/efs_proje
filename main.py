@@ -1,39 +1,35 @@
 """
 main.py  —  Escape From Sivas
-Giriş noktası. Import sırası önemli:
-  1. settings   → pygame.init() + sabitler
-  2. display    → ekran oluştur  (convert() için gerekli)
-  3. asset_manager → görseller/sesler/fontlar yükle (ekran gerekli)
-  4. diğer modüller
+Oyunun başladığı yer. Import sırası bu şekilde olmalı,
+çünkü pygame.init ve ekran açılmadan görselleri yükleyemiyoruz.
 """
 import pygame
 
-# 1 ─ Sabitler ve pygame başlatma
-import settings                             # noqa: E402 (yan etki: pygame.init)
+# Önce sabitler — settings içinde pygame.init() çalışıyor
+import settings                             # noqa: E402
 
-# 2 ─ Ekranı oluştur
+# Ekranı aç
 from core import display
 display.init()
 
-# 3 ─ Assetleri yükle (ekran hazır olduktan sonra)
+# Ekran açıldıktan sonra görselleri ve sesleri yükle
 import core.asset_manager as am             # noqa: E402
 am.init()
 am.muzik_baslat()
 
-# 4 ─ Oyun modülleri
+# Geri kalan modüller
 from game.state        import GameState
 from game.game_manager import oyunu_sifirla, oyun_mantigini_isle, oyun_ekranini_ciz
 from ui.menus          import menuleri_ciz, market_menusu_ciz
 
-# ── Başlangıç durumu ──────────────────────────────────────────────────
 state = GameState()
 
-# ── Ana döngü ─────────────────────────────────────────────────────────
+# Ana döngü
 while state.calisiyor:
     display.saat.tick(settings.FPS)
     state.su_an = pygame.time.get_ticks()
 
-    # Olaylar
+    # Klavye/fare olayları
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             state.calisiyor = False
@@ -51,11 +47,11 @@ while state.calisiyor:
                 else:
                     state.oyun_durumu = "MENU"
 
-    # Tek seferlik eylemler (menüden "Oyna" tıklaması gibi)
+    # "Oyna" butonuna basıldıysa oyunu sıfırla
     if state.istenen_eylem == "sifirla":
         oyunu_sifirla(state)    # istenen_eylem içeride None'a döner
 
-    # ── Çizim ─────────────────────────────────────────────────────────
+    # Hangi ekran gösterilecek?
     if state.oyun_durumu in ("MENU", "AYARLAR", "GELISTIRICILER"):
         menuleri_ciz(state)
 

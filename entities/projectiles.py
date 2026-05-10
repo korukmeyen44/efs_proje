@@ -4,7 +4,7 @@ import settings
 
 
 class Mermi(pygame.sprite.Sprite):
-    """Oyuncunun attığı mermi."""
+    """Oyuncunun attığı mermi — hedefe doğru düz gider."""
 
     def __init__(self, x, y, hedef_x, hedef_y, hasar: int, is_crit: bool):
         super().__init__()
@@ -27,7 +27,7 @@ class Mermi(pygame.sprite.Sprite):
 
 
 class Patlama(pygame.sprite.Sprite):
-    """Bomba patlaması görsel efekti."""
+    """Bomba patlaması — büyüyen bir daire efekti."""
 
     def __init__(self, x, y, yaricap: int):
         super().__init__()
@@ -44,6 +44,5 @@ class Patlama(pygame.sprite.Sprite):
         else:
             r = self.maks_yaricap
             self.image.fill((0, 0, 0, 0))
-            # Renkleri settings'ten çekmek daha iyi olurdu ama patlama efekti özel olduğu için burada kalsın veya settings'e eklenebilir.
             pygame.draw.circle(self.image, (255,  69,  0, 150), (r, r), self.mevcut_yaricap)
             pygame.draw.circle(self.image, (255, 215,  0, 200), (r, r), int(self.mevcut_yaricap * 0.7))

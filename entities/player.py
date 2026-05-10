@@ -46,7 +46,7 @@ class Oyuncu(pygame.sprite.Sprite):
     def update(self):
         su_an = pygame.time.get_ticks()
 
-        # Kalkan yenileme (7 saniye hasar almadıysa)
+        # 7 saniye hasar almadıysa kalkanı yenile
         if su_an - self.son_hasar_zamani >= 7000:
             if su_an - self.son_kalkan_yenileme_zamani >= 1000:
                 if self.kalkan < self.maks_kalkan:
@@ -56,7 +56,7 @@ class Oyuncu(pygame.sprite.Sprite):
         if self.hasar_alma_beklemesi > 0:
             self.hasar_alma_beklemesi -= 1
 
-        # Hareket girişi
+        # Hareket tuşlarını kontrol et
         dx, dy = 0, 0
         self.hareket_halinde = False
         tuslar = pygame.key.get_pressed()
@@ -76,7 +76,7 @@ class Oyuncu(pygame.sprite.Sprite):
         if dy != 0 and 0 < self.rect.top + dy and self.rect.bottom + dy < settings.HARITA_YUKSEKLIK:
             self.rect.y += dy
 
-        # Hasar yinleme animasyonu (yanıp söner)
+        # Hasar alinca kisa sure yanip soner (5 framelik aralıklarla)
         if self.hasar_alma_beklemesi > 0 and (self.hasar_alma_beklemesi // 5) % 2 == 0:
             self.image = pygame.Surface((settings.OYUNCU_BOYUT, settings.OYUNCU_BOYUT), pygame.SRCALPHA)
             self.mask  = pygame.mask.from_surface(self.image)
@@ -94,7 +94,7 @@ class Oyuncu(pygame.sprite.Sprite):
             self.mask = pygame.mask.from_surface(self.image)
 
     def hasar_al(self, miktar: int, ses_acik: bool) -> bool:
-        """Hasar uygular. Gerçekten hasar aldıysa True döner."""
+        """Hasari uygular. Gerçekten hasar aldıysa True döner."""
         if self.hasar_alma_beklemesi <= 0:
             if ses_acik and am.ses_hasar_al:
                 am.ses_hasar_al.play()

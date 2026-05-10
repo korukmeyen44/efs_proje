@@ -1,7 +1,6 @@
 """
 game/state.py
-Tüm değiştirilebilir oyun durumu tek bir nesne içinde.
-GameManager ve UI fonksiyonları bu nesneyi okur/günceller.
+Tüm oyun değişkenleri tek bir nesnede. game_manager ve UI buradan okur.
 """
 import pygame
 import settings
@@ -56,5 +55,5 @@ class GameState:
         self.boss_yetenekleri = pygame.sprite.Group()
         self.saticilar        = pygame.sprite.Group()
 
-        # Oyuncu (oyunu_sifirla ile oluşturulur)
+        # Oyuncu sıfırlamada oluşturulur, başlangıçta None
         self.oyuncu = None

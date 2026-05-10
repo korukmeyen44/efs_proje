@@ -10,7 +10,7 @@ EKRAN_YUKSEKLIK = 1080
 HARITA_GENISLIK  = EKRAN_GENISLIK  * 2
 HARITA_YUKSEKLIK = EKRAN_YUKSEKLIK * 2
 
-FPS = 120
+FPS = 90
 
 # ── Renkler (RGB) ─────────────────────────────────────────────────────
 SIYAH        = (0,   0,   0)

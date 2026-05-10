@@ -5,7 +5,7 @@ import core.asset_manager as am
 
 
 class ToplanabilirEsya(pygame.sprite.Sprite):
-    """Oyuncunun üzerine basarak topladığı taban sınıf."""
+    """Oyuncunun üzerine basınca topladığı eşyalar için temel sınıf."""
 
     def __init__(self, x, y, resim):
         super().__init__()
@@ -29,7 +29,7 @@ class ExpParcasi(ToplanabilirEsya):
 
 
 class Satici(pygame.sprite.Sprite):
-    """Oyuncuya yaklaşınca açılan satıcı NPC."""
+    """Oyuncuya yaklaşınca görselı değişen satıcı NPC."""
 
     def __init__(self, x, y):
         super().__init__()

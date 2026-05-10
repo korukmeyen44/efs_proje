@@ -1,6 +1,6 @@
 """
 ui/hud.py
-Oyun içi HUD (can, kalkan, stat ikonları, boss barı, bomba cooldown).
+Oyun içi arayüz (can barı, stat ikonları, boss barı, bomba geri saymı).
 """
 import pygame
 from core import display
@@ -10,7 +10,7 @@ from ui.widgets import yazi_yaz, bar_ciz
 
 
 def arayuz_ciz(state):
-    """GameState nesnesini alarak tüm HUD öğelerini çizer."""
+    """HUD öğelerini ekrana çizer."""
     oyuncu = state.oyuncu
     su_an  = state.su_an
 
@@ -18,7 +18,7 @@ def arayuz_ciz(state):
     yazi_yaz(f"Skor: {state.skor}", am.font_oyun_skor, settings.BEYAZ, 20, 20, False)
     yazi_yaz(f"EXP: {oyuncu.exp}",  am.font_oyun_skor, settings.BEYAZ, 20, 60, False)
 
-    # Boss can barı (üst orta)
+    # Boss hayatta mı? Üst ortada can barı göster
     if state.boss_geldi_mi:
         for b in state.boss_grubu:
             bg  = 800
@@ -50,7 +50,7 @@ def arayuz_ciz(state):
         settings.EKRAN_GENISLIK / 2, can_y + byuk / 2
     )
 
-    # Stat ikonları (alt orta)
+    # Alt ortada stat ikonları
     stat_y = settings.EKRAN_YUKSEKLIK - 70
     statlar = [
         (am.icon_hasar,   f": {oyuncu.hasar}"),
@@ -70,7 +70,7 @@ def arayuz_ciz(state):
         yazi_yaz(text, am.font_oyun_stat, settings.BEYAZ, start_x + icon.get_width() + 5, yazi_y, False)
         start_x += icon.get_width() + 5 + am.font_oyun_stat.size(text)[0] + 40
 
-    # Bomba ikonu ve cooldown
+    # Bomba ikonu ve kalan süre
     bomba_x = (settings.EKRAN_GENISLIK - toplam_gen) / 2 - 100
     display.ekran.blit(am.icon_bomba, (bomba_x, stat_y - 5))
 

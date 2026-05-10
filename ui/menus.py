@@ -1,6 +1,6 @@
 """
 ui/menus.py
-Ana menü, ayarlar, geliştiriciler, market ve sonuç ekranları.
+Menü, ayarlar, geliştiriciler, market ve sonuç ekranları.
 """
 import pygame
 import random
@@ -99,7 +99,7 @@ def menuleri_ciz(state):
 
 
 def sonuclari_ciz(state):
-    """Oyun bitti / kazanıldı ekranlarını çizer."""
+    """Oyun bitti veya kazanıldı ekranını çizer."""
     if state.oyun_bitti:
         overlay = pygame.Surface((settings.EKRAN_GENISLIK * 2, settings.EKRAN_YUKSEKLIK * 2))
         overlay.set_alpha(150)
@@ -130,12 +130,12 @@ def sonuclari_ciz(state):
 
 
 def market_menusu_ciz(state):
-    """Market ekranını çizer ve alışveriş mantığını yürütür."""
+    """Market ekranını çizer ve satın alma işlemlerini yürütür."""
     global mevcut_market_esyalari
     if not mevcut_market_esyalari:
         market_esyalari_yenile()
 
-    # Arka plan (blur veya koyu overlay)
+    # Blur arka plan yoksa koyu bir katman çek
     if state.arkaplan_blur:
         display.ekran.blit(state.arkaplan_blur, (0, 0))
     else:

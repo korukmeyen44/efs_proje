@@ -6,7 +6,7 @@ import core.asset_manager as am
 
 
 class BossLazer(pygame.sprite.Sprite):
-    """Boss'un lazer yeteneği — uyarı aşaması ardından saldırı aşamasına geçer."""
+    """Boss'un fırlattığı lazer — önce turuncu uyarı verir, sonra kırmızıya dönür."""
 
     def __init__(self, x, y, aci, ses_acik: bool):
         super().__init__()
@@ -49,7 +49,7 @@ class BossLazer(pygame.sprite.Sprite):
 
 
 class Boss(pygame.sprite.Sprite):
-    """Ana boss sprite'ı — oyuncuyu takip eder ve lazer yeteneği kullanır."""
+    """Boss karakteri. Oyuncuya doğru yürür, belirli aralıklarla lazer atar."""
 
     def __init__(self, cam_x, cam_y):
         super().__init__()
@@ -64,7 +64,7 @@ class Boss(pygame.sprite.Sprite):
         self.son_yetenek     = pygame.time.get_ticks() - self.yetenek_bekleme + 3000
         self.aktif_yetenek   = None
 
-        # Yeni animasyon sistemi
+        # Animasyon
         self.animasyonlar = am.boss_animasyonlari_yukle(self.boyut)
         self.yon = "asagi"
         self.animasyon_indeksi = 0
@@ -79,7 +79,7 @@ class Boss(pygame.sprite.Sprite):
         su_an = pygame.time.get_ticks()
 
         if self.durum == "yetenek_kullaniyor":
-            # Yetenek kullanırken (lazer atarken) animasyonu sonlandır ve ilk kareyi kullan
+            # Lazer kullanırken duraksasın, ilk kareyi göster
             self.animasyon_indeksi = 0
             merkez = self.rect.center
             if self.animasyonlar:
@@ -96,19 +96,19 @@ class Boss(pygame.sprite.Sprite):
         self.rect.x += math.cos(aci) * self.hiz
         self.rect.y += math.sin(aci) * self.hiz
 
-        # Yön belirleme
+        # Harekete göre yönü hesapla
         if abs(math.cos(aci)) > abs(math.sin(aci)):
             self.yon = "sag" if math.cos(aci) > 0 else "sol"
         else:
             self.yon = "asagi" if math.sin(aci) > 0 else "yukari"
 
-        # Animasyon güncelleme
+        # Animasyon karesi ilerlet
         self.animasyon_sayaci += 1
         if self.animasyon_sayaci >= settings.ANIMASYON_HIZI:
             self.animasyon_sayaci = 0
             self.animasyon_indeksi = (self.animasyon_indeksi + 1) % 2
 
-        # Görsel değişirken rect merkezini sabit tut (yatay kayma önlemi)
+        # Gorsel degisince rect merkezini koru, yoksa saga sola kayiyor
         merkez = self.rect.center
         if self.animasyonlar:
             self.image = self.animasyonlar[self.yon][self.animasyon_indeksi]
@@ -124,7 +124,7 @@ class Boss(pygame.sprite.Sprite):
 
 
 class Yaratik(pygame.sprite.Sprite):
-    """Oyuncuyu takip eden düşman kangal sprite'ı."""
+    """Oyuncuyu kovalayan düşman kangal."""
 
     def __init__(self, cam_x, cam_y):
         super().__init__()

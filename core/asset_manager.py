@@ -1,7 +1,7 @@
 """
 core/asset_manager.py
-Tüm resim, ses ve font yüklemelerinin merkezi.
-main.py'de display.init()'ten SONRA init() çağrılmalı.
+Tüm resim, ses ve font işlemleri burada. display.init() çalıştıktan
+sonra am.init() çağrılmalı, aksi halde convert() hata verir.
 """
 import os
 import pygame
@@ -159,7 +159,7 @@ def _ses_yukle(dosya_adi: str, volume: float):
 
 # ── Başlatma Fonksiyonu ──────────────────────────────────────────────
 def init():
-    """Tüm assetleri yükler ve ölçeklendirir. Ekran hazır olduktan sonra çağrılmalıdır."""
+    """Tüm asset'leri yükler. Ekran zaten açık olmalı."""
     global font_buyuk, font_orta, font_kucuk, font_oyun_skor, font_oyun_stat, font_kayan_yazi, font_debug
     global img_anamenu, anamenu_rect, img_zemin
     global ses_olum, ses_ates, ses_sandik, ses_patlama, ses_boss_yetenek, ses_hasar_al, ses_kayisi
@@ -168,7 +168,7 @@ def init():
     global icon_hasar, icon_saldiri, icon_kritik, icon_hiz, icon_bomba
     global karakter_gorselleri, kangal_gorselleri
 
-    # 1. Fontlar
+    # Fontlar
     font_buyuk      = font_yukle("pixel1.ttf", 80, True)
     font_orta       = font_yukle("pixel1.ttf", 50)
     font_kucuk      = font_yukle("pixel1.ttf", 30)
@@ -177,7 +177,7 @@ def init():
     font_kayan_yazi = font_yukle("pixel1.ttf", 28, True)
     font_debug      = font_yukle("pixel1.ttf", 25)
 
-    # 2. Arka Planlar (Ölçeklendirme settings'deki güncel değere göre yapılır)
+    # Arka planlar — settings'teki güncel çözünürlüğe göre ölçekleniyor
     try:
         img_anamenu = pygame.image.load(img_path("backgrounds", "anamenu.png")).convert()
         img_anamenu = pygame.transform.scale(img_anamenu, (settings.EKRAN_GENISLIK, settings.EKRAN_YUKSEKLIK))
@@ -192,7 +192,7 @@ def init():
         img_zemin = pygame.Surface((settings.HARITA_GENISLIK, settings.HARITA_YUKSEKLIK))
         img_zemin.fill(settings.BEYAZ)
 
-    # 3. Sesler
+    # Ses efektleri
     ses_olum         = _ses_yukle("olum_sesi.mp3",              0.5)
     ses_ates         = _ses_yukle("ates_sesi.mp3",              0.4)
     ses_sandik       = _ses_yukle("sandik_sesi.mp3",            0.6)
@@ -201,13 +201,13 @@ def init():
     ses_hasar_al     = _ses_yukle("ses_karakter_hasaralma.mp3", 0.8)
     ses_kayisi       = _ses_yukle("ses_kayisi.mp3",             0.8)
 
-    # 4. Butonlar
+    # Menü butonları
     img_btn_oyun           = resim_yukle("buton_oyun.png",          "ui", settings.YESIL,   (300, 100))
     img_btn_ayarlar        = resim_yukle("buton_ayarlar.png",       "ui", settings.MAVI,    (300, 100))
     img_btn_gelistiriciler = resim_yukle("buton_gelistiriciler.png", "ui", settings.SARI,   (300, 100))
     img_btn_cikis          = resim_yukle("buton_cikis.png",         "ui", settings.KIRMIZI, (300, 100))
 
-    # 5. Itemler
+    # Sandık, kayısı, EXP parçası, satıcı
     try:
         img_sandik = pygame.image.load(img_path("items", "sandik.png")).convert_alpha()
         img_sandik = pygame.transform.scale(img_sandik, (60, 60))
@@ -238,14 +238,14 @@ def init():
     except Exception:
         img_satici_acik = pygame.Surface((70, 100)); img_satici_acik.fill(settings.SARI)
 
-    # 6. Stat İkonları
+    # HUD'daki stat ikonları
     icon_hasar   = icon_yukle("icon_hasar.jpg",     "ui", settings.KOYU_KIRMIZI, (60, 60))
     icon_saldiri = icon_yukle("icon_saldiri.png",   "ui", settings.SARI,         (60, 60))
     icon_kritik  = icon_yukle("icon_kritik.jpg",    "ui", settings.MAVI,         (60, 60))
     icon_hiz     = icon_yukle("icon_hiz.png",       "ui", settings.YESIL,        (60, 60))
     icon_bomba   = icon_yukle("icon_elbombasi.png", "ui", settings.GRI,          (65, 65))
 
-    # 7. Animasyonlar
+    # Karakter ve düşman animasyon kareleri
     B = settings.OYUNCU_BOYUT
     karakter_gorselleri = {
         "dur": {

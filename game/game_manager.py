@@ -1,6 +1,6 @@
 """
 game/game_manager.py
-Oyun mantığı: sprite güncelleme, çarpışma, spawn, kamera, çizim.
+Sprite güncelleme, çarpışma, spawn ve çizim işlemleri.
 """
 import pygame
 import math
@@ -22,7 +22,7 @@ from ui.menus   import sonuclari_ciz
 
 # ── Yardımcılar ───────────────────────────────────────────────────────
 def _oyuncu_oldu(state):
-    """Oyuncu öldüğünde çağrılır."""
+    """Oyuncu canı bitince buraya gelinir."""
     if state.ses_acik and am.ses_olum:
         am.ses_olum.play()
     state.oyun_bitti = True
@@ -30,7 +30,7 @@ def _oyuncu_oldu(state):
 
 # ── Sıfırlama ─────────────────────────────────────────────────────────
 def oyunu_sifirla(state):
-    """Tüm sprite gruplarını temizler ve yeni bir oyun başlatır."""
+    """Her şeyi temizler ve oyunu yeniden başlatır."""
     for grup in (
         state.tum_sprite_grubu, state.mermiler, state.yaratiklar,
         state.sandiklar, state.kayisilar, state.exp_parcalari,
@@ -138,7 +138,7 @@ def _bomba_kontrol(state):
         state.tum_sprite_grubu.add(patlama)
         state.efektler.add(patlama)
 
-        # Patlama hasarı
+        # Yaratiklara ve bossa hasar ver
         for target in list(state.yaratiklar) + list(state.boss_grubu):
             target_radius = target.boyut / 2 if isinstance(target, Boss) else settings.YARATIK_BOYUT / 2
             if math.hypot(hedef_x - target.rect.centerx, hedef_y - target.rect.centery) <= oyuncu.bomba_yaricapi + target_radius:
@@ -160,7 +160,7 @@ def _bomba_kontrol(state):
 
 
 def _spawn_islemleri(state):
-    # Boss çağırma
+    # Skor esigine ulasinca bossu cagır
     if state.skor >= settings.BOSS_SKOR_ESIGI and not state.boss_geldi_mi:
         state.boss_geldi_mi = True
         for yrt in list(state.yaratiklar): yrt.kill()
@@ -170,7 +170,7 @@ def _spawn_islemleri(state):
 
     if state.boss_geldi_mi: return
 
-    # Yaratık hızlanma ve spawn
+    # Zamanla yaratiklar hizlanir ve daha sik spawn olur
     state.hizlanma_sayaci += 1
     if state.hizlanma_sayaci >= settings.HIZLANMA_SURESI:
         state.mevcut_yaratik_hizi = min(8.0, state.mevcut_yaratik_hizi + 0.2)
@@ -207,7 +207,7 @@ def _spawn_islemleri(state):
 def _carpismalari_isle(state):
     oyuncu = state.oyuncu
 
-    # 1. Sandık / Kayısı / EXP toplama
+    # 1. Sandık, Kayısı ve EXP toplama
     for s in pygame.sprite.spritecollide(oyuncu, state.sandiklar, True):
         if state.ses_acik and am.ses_sandik: am.ses_sandik.play()
         stat = random.randint(1, 4)
@@ -234,7 +234,7 @@ def _carpismalari_isle(state):
         oyuncu.exp += 10
         state.kayan_yazilar.append({"metin": "+10 EXP", "x": exp_p.rect.centerx, "y": exp_p.rect.top, "sayac": 60, "renk": settings.MAVI})
 
-    # 2. Mermi vuruşları
+    # 2. Mermi isabetleri
     vuruslar = pygame.sprite.groupcollide(state.yaratiklar, state.mermiler, False, True)
     for yrt, vm in vuruslar.items():
         for m in vm:
@@ -254,7 +254,7 @@ def _carpismalari_isle(state):
                                             "sayac": 45, "renk": settings.MAVI if m.is_crit else settings.SARI})
                 if b.can <= 0: b.kill(); state.oyun_kazanildi = True
 
-    # 3. Oyuncu hasar alma
+    # 3. Oyuncuya gelen hasar
     if pygame.sprite.spritecollide(oyuncu, state.yaratiklar, False, pygame.sprite.collide_mask):
         if oyuncu.hasar_al(20, state.ses_acik):
             if oyuncu.can <= 0: _oyuncu_oldu(state)
@@ -271,7 +271,7 @@ def _carpismalari_isle(state):
                     lazer.hasar_verdi_mi = True
                     if oyuncu.can <= 0: _oyuncu_oldu(state)
 
-    # 4. Satıcı etkileşimi
+    # 4. Satıcıya çarpınca market acılır
     for satici in state.saticilar:
         if pygame.sprite.collide_mask(oyuncu, satici):
             state.oyun_durumu = "MARKET"
@@ -298,7 +298,7 @@ def _blur_arkaplan_olustur(state):
 
 # ── Ana Kontrol Fonksiyonları ─────────────────────────────────────────
 def oyun_mantigini_isle(state):
-    """Her frame çağrılır: güncelleme, çarpışma, spawn, input."""
+    """Her frame çağrılır — güncelleme, çarpışma, spawn ve input."""
     _sprite_guncelle(state)
     _kamera_takip(state)
     _ates_kontrol(state)
@@ -319,7 +319,7 @@ def _oyun_ekranini_ciz(state):
     if am.img_zemin:
         display.ekran.blit(am.img_zemin, (-cam_x, -cam_y))
 
-    # Bomba menzil çemberi
+    # Bomba menzil göstergesi
     ox, oy = oyuncu.rect.centerx - cam_x, oyuncu.rect.centery - cam_y
     r = oyuncu.bomba_menzili
     surf = pygame.Surface((r * 2, r * 2), pygame.SRCALPHA)
@@ -327,7 +327,7 @@ def _oyun_ekranini_ciz(state):
     pygame.draw.circle(surf, renk, (r, r), r, 2)
     display.ekran.blit(surf, (ox - r, oy - r))
 
-    # Sprite'ları çiz
+    # Tüm sprite'ları çiz
     for sprite in state.tum_sprite_grubu:
         display.ekran.blit(sprite.image, (sprite.rect.x - cam_x, sprite.rect.y - cam_y))
         if isinstance(sprite, Yaratik):
@@ -336,7 +336,7 @@ def _oyun_ekranini_ciz(state):
         elif isinstance(sprite, Satici):
             yazi_yaz("Satici", am.font_oyun_stat, settings.SARI, sprite.rect.centerx - cam_x, sprite.rect.top - cam_y - 20, True)
 
-    # Kayan yazılar
+    # Hasar/toplama metinleri yukarı kayar
     for yazi in state.kayan_yazilar[:]:
         yazi["y"] -= 1.5; yazi["sayac"] -= 1
         yazi_yaz(yazi["metin"], am.font_kayan_yazi, yazi["renk"], yazi["x"] - cam_x, yazi["y"] - cam_y, True)

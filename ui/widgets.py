@@ -10,7 +10,7 @@ import core.asset_manager as am
 
 
 def yazi_yaz(text: str, font, renk, x, y, merkez=True):
-    """Gölgeli yazı yazar."""
+    """Gölgeli yazı çizer. merkez=True ise x,y merkez noktasıdır."""
     if not font: return
     golge = font.render(text, True, settings.SIYAH)
     yazi  = font.render(text, True, renk)
@@ -46,8 +46,7 @@ def bar_ciz(x, y, genislik, yukseklik, maks_deger, mevcut_deger, on_renk, arka_r
 
 def buton_ciz(state, text: str, x, y, w, h, renk_aktif, renk_pasif, action=None):
     """
-    Dikdörtgen metin butonu çizer.
-    Tıklandığında `action` değerini, aksi halde None döner.
+    Metin buton çizer. Tıklanırsa action'u döner, tıklanmadaysa None.
     """
     mouse = pygame.mouse.get_pos()
     click = pygame.mouse.get_pressed()
@@ -68,8 +67,8 @@ def buton_ciz(state, text: str, x, y, w, h, renk_aktif, renk_pasif, action=None)
 
 def resimli_buton_ciz(state, img, x, y, action=None):
     """
-    Görsel buton çizer. Hover'da açık renk efekti uygular.
-    Tıklandığında `action` değerini, aksi halde None döner.
+    Görsel buton çizer. Üzer indeyken parıldar.
+    Tıklanırsa action'döner, aksi halde None.
     """
     if not img: return None
     rect  = img.get_rect(topleft=(x, y))
